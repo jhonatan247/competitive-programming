@@ -1,7 +1,3 @@
-#ifdef LOCAL
-    #define _GLIBCXX_DEBUG
-#endif
-
 #include <bits/stdc++.h>
  
 using namespace std;
@@ -37,42 +33,53 @@ const int MX = 100001;
  
 void solve(int n, int k, int b) {
    vector<string> names(n);
-   vector<set<int>> bingo(n);
+   vector<vector<int>> bingo(n);
    F0R(i, n) {
-       cin >> names[i];
-       F0R(j, k) {
-           int num;
-           cin >> num;
-           bingo[i].ins(num);
-       }
+        cin >> names[i];
+        F0R(j, k) {
+            int num;
+            cin >> num;
+            bingo[i].pb(num);
+        }
    }
 
-   vector<int> balls(b);
+   map<int, int> balls;
    F0R (i, b) {
-       cin >> balls[i];
+        int ball;
+        cin >> ball;
+        balls[ball] = i;
    }
 
-   vector<int> winners; 
+   vector<string> winners; 
    
-   debug(names, bingo, balls);
+   int best = INT_MAX;
 
-   F0R(i, b) {
-       F0R(j, n) {
-           if(bingo[j].count(balls[i])) {
-               bingo[j].erase(balls[i]);
-           }
-           if(bingo[j].empty()){
-               winners.pb(j);
-           }
-       }
-       if(sz(winners)){
-           break;
-       }
+   F0R(i, n) {
+        int max_ball = -1;
+        F0R(j, k) {
+            if(!balls.count(bingo[i][j])) {
+                goto ignore;
+            }
+            int curr = balls[bingo[i][j]];
+            max_ball = max(max_ball, curr);
+        }
+
+        if(max_ball < best) {
+            best = max_ball;
+            winners = { names[i] };
+        } else if(max_ball == best) {
+            winners.pb(names[i]);
+        }
+
+        ignore:
+            continue;
    }
+
+   sort(all(winners));
 
    F0R(i, sz(winners)) {
        if(i) cout << ' ';
-       cout << names[winners[i]];
+       cout << winners[i];
    }
    cout << nl;
 }
