@@ -11,6 +11,21 @@
 using namespace std;
 
 typedef int64_t _ll;
+typedef long double _ld;
+typedef complex<_ld> _cd;
+
+typedef pair<int, int> _pi;
+typedef pair<_ll,_ll> _pl;
+typedef pair<_ld,_ld> _pd;
+
+typedef vector<int> _vi;
+typedef vector<bool> _vb;
+typedef vector<string> _vs;
+typedef vector<_ld> _vd;
+typedef vector<_ll> _vl;
+typedef vector<_cd> _vcd;
+typedef vector<_pi> _vpi;
+typedef vector<_pl> _vpl;
 
 #define F0R(i, a) for (_ll i=0; i<(a); i++)
 
@@ -27,8 +42,42 @@ void solve() {
     F0R(i, n) {
         cin >> arr[i];
     }
+
+    int bits = 30;
     
-     
+    _vl bitcnt(bits);
+    
+    F0R(i, n) {
+        _ll curr = arr[i]; 
+        F0R(j, bits) {
+            if(curr & 1) {
+                bitcnt[j]++;
+            }
+            curr >>= 1;
+        }
+    }
+
+    _ll best = 0;
+
+    F0R(i, n) {
+        _ll sum = 0;
+        _ll curr = arr[i];
+        _ll pow = 1;
+        F0R(j, bits) {
+            _ll ones = bitcnt[j];
+            _ll zeroes = n - ones;
+            if(curr & 1) {
+                sum += pow * zeroes;
+            } else {
+                sum += pow * ones;
+            }
+            curr >>= 1;
+            pow <<= 1;
+        }
+        best = max(best, sum);
+    }
+
+    cout << best << nl;
 }
 
 int32_t main() {

@@ -12,6 +12,7 @@ cross
 cycles
 dist2
 dot
+eraseu
 f0r
 f0rd
 f0rdz
@@ -154,9 +155,9 @@ endsnippet
 
 snippet comps "comparator struct"
 struct ${1:Comparator} {
-	bool operator()(${2:_ll} &a, $1 &b) const {
+	bool operator()(const ${2:_ll} &a, const $2 &b) const {
 		$0
-		return ${2:a > b};
+		return ${3:a > b};
 	}
 };
 endsnippet
@@ -197,6 +198,16 @@ ${1:_ll} dot(pair<$1,$1> &a, pair<$1,$1> &b) {
 	return  a.fr * b.fr + a.sc * b.sc;
 }
 $0
+endsnippet
+
+
+
+snippet eraseu "erase unique function"
+template <typename T>
+void eraseu(T& a) {
+	sort(all(a));
+	a.erase(unique(all(a)), a.end());
+}
 endsnippet
 
 

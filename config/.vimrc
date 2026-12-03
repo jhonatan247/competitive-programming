@@ -112,6 +112,8 @@ let g:netrw_localrmdir = 'rm -r'
     nnoremap <Leader>b ^
 "   Reload vimrc
     nnoremap <Leader>s :source ~/.vimrc<CR>
+"   Clear console
+    nnoremap <Leader>c :silent !clear<CR>:redraw!<CR>
 "   Pasate yanked text into ~/in
     nnoremap <Leader>p :call writefile(split(substitute(getreg('+'), "\r", '', 'g'), "\n"), expand('~/in')) \| echom "~\/in updated"<CR>
 "   Reset ~/in to a single line containing 0
@@ -154,11 +156,11 @@ let g:netrw_localrmdir = 'rm -r'
         \ endif
 "   Append template to new interactor files
     autocmd BufNewFile *_int.cpp 0r ~/cp/library/templates/interactor.cpp | 
-        \ execute "normal! 29Gi\<Tab>" | 
+        \ execute "normal! 28Gi\<Tab>" | 
         \ startinsert!
 "   Append template to new generator files
     autocmd BufNewFile *_gen.cpp 0r ~/cp/library/templates/generator.cpp | 
-        \ execute "normal! 30Gi\<Tab>" | 
+        \ execute "normal! 29Gi\<Tab>" | 
         \ startinsert!
 "   Append template to new library headers
     autocmd BufNewFile *.h 0r ~/cp/library/templates/library.h | 
