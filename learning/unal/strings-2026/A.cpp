@@ -1,4 +1,4 @@
-#ifdef LOCAL
+ LOCAL
     #include <local/debug.h>
 #else
     #define debug(...) ((void)0)
