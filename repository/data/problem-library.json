@@ -616,6 +616,20 @@
                             "title": "C"
                         }
                     }
+                },
+                "abc487": {
+                    "title": "abc487",
+                    "problems": {
+                        "A": {
+                            "title": "A"
+                        },
+                        "B": {
+                            "title": "B"
+                        },
+                        "C": {
+                            "title": "C"
+                        }
+                    }
                 }
             }
         },
@@ -821,6 +835,29 @@
                                 },
                                 "E": {
                                     "title": "E"
+                                }
+                            }
+                        },
+                        "2171": {
+                            "title": "2171",
+                            "problems": {
+                                "A": {
+                                    "title": "A"
+                                },
+                                "B": {
+                                    "title": "B"
+                                },
+                                "C1": {
+                                    "title": "C1"
+                                },
+                                "C2": {
+                                    "title": "C2"
+                                },
+                                "D": {
+                                    "title": "D"
+                                },
+                                "F": {
+                                    "title": "F"
                                 }
                             }
                         }
@@ -1096,6 +1133,12 @@
                                 },
                                 "2276A": {
                                     "title": "2276A"
+                                },
+                                "231A": {
+                                    "title": "231A"
+                                },
+                                "282A": {
+                                    "title": "282A"
                                 }
                             }
                         }
@@ -1147,7 +1190,12 @@
                     }
                 },
                 "regional-2026": {
-                    "title": "regional-2026"
+                    "title": "regional-2026",
+                    "problems": {
+                        "A": {
+                            "title": "A"
+                        }
+                    }
                 }
             }
         },
