@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# TODO: Fix script for big test cases. Example: regional 2026 A.
 
 echo "INTERACTION TESTING OF $1.cpp"
 echo "----------------------"

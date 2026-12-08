@@ -46,7 +46,7 @@ int32_t main() {
     int c;
     cin >> c;
 
-    if(n <= 4 && c > 2) {
+    if(c != 2) {
         exit(0);
     }
     
@@ -55,7 +55,7 @@ int32_t main() {
         cin >> arr[i];
     }
     
-    int q = uid(1, 10);
+    int q = uid(1, 100);
     cout << q << nl;
 
     bool error = false;

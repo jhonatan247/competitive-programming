@@ -20,7 +20,7 @@ typedef int64_t _ll;
 #define nl endl;
 
 void solve() {
-        int n;
+    int n;
     cin >> n;
 
     vector<int> colors;
